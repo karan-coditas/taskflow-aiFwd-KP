@@ -4,12 +4,15 @@
   "private": true,
   "description": "Root helper scripts for TaskFlow. The app code lives in server/ and client/.",
   "scripts": {
-    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "install:all": "npm install",
+    "postinstall": "npm install --prefix server && npm install --prefix client",
     "dev": "concurrently --names server,client --prefix-colors blue,green --kill-others-on-fail \"npm:dev:server\" \"npm:dev:client\"",
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
     "build": "npm run build --prefix client",
     "test": "npm test --prefix server && npm test --prefix client && node --test .github/scripts/*.test.js",
+    "pretest:junit": "node -e \"require('fs').mkdirSync('test-results',{recursive:true})\"",
+    "test:junit": "npm run test:junit --prefix server && npm run test:junit --prefix client && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-results/scripts.xml .github/scripts/*.test.js",
     "seed": "npm run seed --prefix server",
     "lint": "npm run lint --prefix client && npm run lint --prefix server && npm run lint:scripts",
     "lint:scripts": "npm exec --prefix server -- eslint -c server/eslint.config.js .github/scripts"

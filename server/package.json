@@ -7,6 +7,8 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test",
+    "pretest:junit": "node -e \"require('fs').mkdirSync('../test-results',{recursive:true})\"",
+    "test:junit": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=../test-results/server.xml",
     "seed": "node scripts/seed.js",
     "lint": "eslint ."
   },

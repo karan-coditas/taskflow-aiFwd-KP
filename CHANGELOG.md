@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Running `npm install` (or `npm ci`) in the repository root now installs the server and client dependencies too, so the root `npm test` works straight after a fresh clone. `npm run install:all` still works and does the same.
 - Clicking anywhere on the due date field opens the calendar, not just the small icon, and the icon is easier to see on the dark background ([#103](https://github.com/KEX-03/taskflow/pull/103)). Thanks to [@indrajeet1705](https://github.com/indrajeet1705)!
 - The app's shared colours (page and card backgrounds, borders, text) now have names, like `bg-surface-card` and `text-text-muted`, defined in one place in `client/src/index.css`. The Login and Signup pages and the sidebar use them, and nothing looks different. This is the first step towards a light theme ([#92](https://github.com/KEX-03/taskflow/pull/92)). Thanks to [@nahid2012](https://github.com/nahid2012)! The Dashboard, Tasks and Profile pages and the loading placeholders now use them too, again without any visible change ([#107](https://github.com/KEX-03/taskflow/pull/107)). Thanks to [@kuldeep21-10](https://github.com/kuldeep21-10)!
 - In production, the API's request logs use a compact format and leave out the hosting platform's health checks. Development logs are unchanged ([#80](https://github.com/KEX-03/taskflow/pull/80)). Thanks to [@ShivamKumarKeshari-123](https://github.com/ShivamKumarKeshari-123)!
